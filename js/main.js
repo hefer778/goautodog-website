@@ -1,6 +1,22 @@
 // GoAutoDog — small enhancements only. The page works without JavaScript.
 (function () {
   "use strict";
+  document.documentElement.classList.add("js");
+
+  /* ---------- Mascot drives in once, when it scrolls into view ---------- */
+  var mascot = document.querySelector("[data-drive]");
+  if (mascot) {
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { mascot.classList.add("is-visible"); io.disconnect(); }
+        });
+      }, { threshold: 0.35 });
+      io.observe(mascot);
+    } else {
+      mascot.classList.add("is-visible");
+    }
+  }
 
   /* ---------- Mobile menu ---------- */
   var toggle = document.getElementById("menu-toggle");
@@ -58,6 +74,7 @@
     if (!btn) return;
     if (pics.length < 2) { btn.hidden = true; return; }
     var i = 0;
+    pics.forEach(function (p) { p.style.cursor = "pointer"; p.addEventListener("click", function () { btn.click(); }); });
     btn.addEventListener("click", function () {
       pics[i].hidden = true;
       i = (i + 1) % pics.length;
@@ -70,11 +87,9 @@
   var dialog = document.getElementById("ask-dialog");
   var title = document.getElementById("ask-title");
   var text = document.getElementById("ask-text");
-  var sms = document.getElementById("ask-sms");
   var email = document.getElementById("ask-email");
   var copyBtn = document.getElementById("ask-copy");
   var copyStatus = document.getElementById("copy-status");
-  var PHONE = "+19132088417";
   var EMAIL = "woof@goautodog.com";
 
   function money(n) {
@@ -83,7 +98,6 @@
 
   function updateLinks() {
     var body = encodeURIComponent(text.value);
-    sms.href = "sms:" + PHONE + "?&body=" + body;
     email.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(title.textContent) + "&body=" + body;
   }
 
@@ -102,7 +116,7 @@
     if (typeof dialog.showModal === "function") {
       dialog.showModal();
     } else {
-      window.location.href = sms.href;
+      window.location.href = email.href;
     }
   }
 
@@ -121,7 +135,7 @@
 
   if (copyBtn) {
     copyBtn.addEventListener("click", function () {
-      var done = function () { copyStatus.textContent = "Copied. Paste it into a text to 913-208-8417."; };
+      var done = function () { copyStatus.textContent = "Copied. Paste it into an email to woof@goautodog.com."; };
       var fallback = function () {
         text.focus();
         text.select();
