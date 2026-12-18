@@ -105,7 +105,7 @@
           </ul>
           <div class="ledger-foot">
             <span class="stamp">Summary included</span>
-            <strong>$9,000</strong>
+            <strong>Email for price</strong>
           </div>
         </aside>
         </div>
@@ -150,7 +150,7 @@
       -->
       <ul class="cars" id="cars">
 
-        <li class="car" data-status="available" data-name="2002 Audi TT Quattro Convertible" data-price="9000">
+        <li class="car" data-status="recon" data-name="2002 Audi TT Quattro Convertible" data-price="">
           <div class="car-photo" data-gallery>
             <picture>
               <source srcset="img/inventory/audi-tt-1.webp" type="image/webp">
@@ -160,20 +160,19 @@
               <source srcset="img/inventory/audi-tt-2.webp" type="image/webp">
               <img src="img/inventory/audi-tt-2.jpg" alt="2002 Audi TT Convertible, front view" width="960" height="600" loading="lazy" decoding="async">
             </picture>
-            <span class="badge badge-available">Available</span>
+            <span class="badge badge-recon">In reconditioning</span>
             <button class="photo-next" type="button" aria-label="Show next photo"><span data-photo-count>1 / 2</span> <span aria-hidden="true">›</span></button>
           </div>
           <div class="car-body">
             <div class="car-title">
               <h3><small>2002 Audi</small>TT Quattro Convertible</h3>
-              <p class="price">$9,000</p>
+              <p class="price-soft">Email for price</p>
             </div>
             <dl class="specs">
               <div><dt>Engine</dt><dd>1.8L Turbo 4-Cyl</dd></div>
               <div><dt>Miles</dt><dd>151,432</dd></div>
               <div><dt>Color</dt><dd>Moro Blue Pearl</dd></div>
             </dl>
-            <span class="title-status">Clean title · lien released</span>
             <div class="highlights">
               <h4>Work we've done</h4>
               <ul>
@@ -185,7 +184,7 @@
               </ul>
             </div>
             <div class="car-actions">
-              <button class="btn btn-blue" type="button" data-ask>Ask about this car</button>
+              <button class="btn btn-ghost" type="button" data-ask>Get first dibs</button>
             </div>
           </div>
         </li>
@@ -211,7 +210,7 @@
             </div>
             <dl class="specs">
               <div><dt>Engine</dt><dd>4.6L V8</dd></div>
-              <div><dt>Miles</dt><dd>134,963</dd></div>
+              <div><dt>Miles</dt><dd>135,215</dd></div>
               <div><dt>Color</dt><dd>Dark Gray Metallic</dd></div>
             </dl>
             <div class="highlights">
@@ -221,6 +220,7 @@
                 <li>New rear shocks</li>
                 <li>New valve cover gaskets</li>
                 <li>Precision 4-wheel alignment</li>
+                <li>4 new Firestone Firehawk AS V2 tires (Aug 2026)</li>
               </ul>
             </div>
             <div class="car-actions">
@@ -255,10 +255,11 @@
             <div class="highlights">
               <h4>Work we've done</h4>
               <ul>
-                <li>Diagnostic inspection by Porsche Kansas City</li>
+                <li>Replacement transmission installed</li>
+                <li>New rear main seal</li>
+                <li>Both CV axles replaced</li>
                 <li>New FVP rear rotors</li>
-                <li>Replacement CV axle assembly installed</li>
-                <li class="pending"><em>In progress:</em> new leather seating installation</li>
+                <li>Fresh service: Mobil 1 oil, filters, NGK spark plugs, new battery</li>
               </ul>
             </div>
             <div class="car-actions">
@@ -293,10 +294,11 @@
             <div class="highlights">
               <h4>Work we've done</h4>
               <ul>
+                <li>New water pump and thermostat housing, with fresh coolant</li>
+                <li>New spark plugs and ignition coil</li>
+                <li>New AGM battery</li>
                 <li>Full synthetic Valvoline 5W-20 oil service</li>
-                <li>Fresh cabin and engine air filters</li>
-                <li>New Bosch/Anco wipers</li>
-                <li>Headlights optically restored (wet-sanded and compounded)</li>
+                <li>Fresh cabin air filter</li>
               </ul>
             </div>
             <div class="car-actions">
@@ -305,19 +307,20 @@
           </div>
         </li>
 
-        <li class="car" data-status="adopted" data-name="2020 Kia Optima LX" data-price="">
-          <div class="car-photo" style="--paint:#16181B">
+        <!-- KIA CARD HIDDEN until new photos are taken. To restore: remove these comment markers and change PAINT-VAR back to the CSS variable for paint colour.
+        <li class="car" data-status="available" data-name="2020 Kia Optima LX" data-price="">
+          <div class="car-photo" style="PAINT-VAR:#16181B">
             <svg class="silhouette" aria-hidden="true"><use href="#car-coupe"/></svg>
-            <span class="badge badge-adopted">Adopted</span>
+            <span class="badge badge-available">Available</span>
           </div>
           <div class="car-body">
             <div class="car-title">
               <h3><small>2020 Kia</small>Optima LX</h3>
-              <p class="price-soft">Sold</p>
+              <p class="price-soft">Email for price</p>
             </div>
             <dl class="specs">
               <div><dt>Engine</dt><dd>2.4L GDI 4-Cyl</dd></div>
-              <div><dt>Miles</dt><dd>129,311</dd></div>
+              <div><dt>Miles</dt><dd>130,278</dd></div>
               <div><dt>Color</dt><dd>Black</dd></div>
             </dl>
             <div class="highlights">
@@ -326,9 +329,12 @@
                 <li>Brand new 41k-mile replacement engine installed, with an active 12-month / 12k-mile warranty</li>
               </ul>
             </div>
-            <p class="adopted-note">Adopted by a new family.</p>
+            <div class="car-actions">
+              <button class="btn btn-blue" type="button" data-ask>Ask about this car</button>
+            </div>
           </div>
         </li>
+        -->
 
       </ul>
       <p class="empty-state" id="empty-state" hidden>No cars in this group right now. Email us and we'll tell you what's coming next.</p>
